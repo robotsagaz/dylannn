@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D_Login</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <!-- FONDO GALAXIA -->
+    <div class="nebula"></div>
+    <div class="stars"></div>
+    <div class="planets"></div>
+
+    <!-- CONFETI -->
+    <div id="confetti-wrapper"></div>
+
+    <!-- GLOBOS -->
+    <div class="balloon-zone"></div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="layout">
+
+        <!-- IZQUIERDA: PASTEL + TEXTO -->
+        <section class="cake-container">
+            <div class="cake-smoke"></div>
+
+            <h1 class="birthday-title">Feliz cumple Mejor Amigo</h1>
+
+            <p class="birthday-text">
+                Mi querido Dylancito,
+                Este regalo digital te lo hemos hecho flores y yo (aunque principalmente flores jejej) (nadie fué obligado), espero que te diviertas y disfrutes un montón ya que eres super especial en nuestras vidas, lo hicimos con mucho cariño y tiempo porque te queremos con todo nuestro corazón, no sé que número de sorpresa sea este, pero espero que realmente te guste.
+            </p>
+
+            <p class="birthday-text">
+            Con mucho cariño la persona que te quiere como no te imaginas.
+            Valeria Herrera - Carolina - Cari - Vale H y Flores (nadie fue obligado a hacer nada)
+            </p>
+        </section>
+
+        <!-- DERECHA: LOGIN -->
+        <section class="login-box">
+            <h2 class="right-title">🌙 Welcome Dylan 💫</h2>
+
+            <form id="loginForm">
+                <div class="user-box">
+                    <label for="username">Usuario</label>
+                    <input id="username" type="text" required>
+                </div>
+
+                <div class="user-box">
+                    <label for="password">Clave</label>
+                    <input id="password" type="password" required>
+                </div>
+
+                <p id="loginError" class="login-error"></p>
+
+                <button type="submit" class="submit-btn">✨ Abrir regalo 🎁</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- SECCIÓN DE PISTAS -->
+    <section class="hints-section">
+        <button type="button" class="hints-toggle">Ver pistas</button>
+
+        <div class="hints-panel">
+            <h2 class="hints-title">Pistas para adivinar las cuentas</h2>
+            <p class="hints-subtitle">
+                Hola Dylan, para seguir descubriendo tu regalo, vas a necesitar resolver unas adivinanzas que te van a dar 3 diferentes cuentas (Casi todas son fechas) (Ej: 15/Octubre/2009).
+            </p>
+
+            <div class="hints-grid">
+
+                <!-- CUENTA 1 -->
+                <div class="hint-column account-1">
+                    <h3>Cuenta 1</h3>
+                    <div class="hint-cards">
+                        <!-- Usuario -->
+                        <div class="hint-card">
+                            <div class="hint-inner">
+                                <div class="hint-face hint-front">
+                                    Usuario 
+                                </div>
+                                <div class="hint-face hint-back">
+                                    Día que me diste algo que está en la segunda canción más escuchada en mi Spotify
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Contraseña -->
+                        <div class="hint-card">
+                            <div class="hint-inner">
+                                <div class="hint-face hint-front">
+                                    Contraseña 
+                                </div>
+                                <div class="hint-face hint-back">
+                                    Un antes y después de nosotros; ambos legales 
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CUENTA 2 -->
+                <div class="hint-column account-2">
+                    <h3>Cuenta 2</h3>
+                    <div class="hint-cards">
+                        <!-- Usuario -->
+                        <div class="hint-card">
+                            <div class="hint-inner">
+                                <div class="hint-face hint-front">
+                                    Usuario 
+                                </div>
+                                <div class="hint-face hint-back">
+                                    Expresaste tus sentimientos con un párrafo super grande
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Contraseña -->
+                        <div class="hint-card">
+                            <div class="hint-inner">
+                                <div class="hint-face hint-front">
+                                    Contraseña 
+                                </div>
+                                <div class="hint-face hint-back">
+                                    Me gastaste toda mi goma por no saberla utilizar 
+                                     
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CUENTA 3 -->
+                <div class="hint-column account-3">
+                    <h3>Cuenta 3</h3>
+                    <div class="hint-cards">
+                        <!-- Usuario -->
+                        <div class="hint-card">
+                            <div class="hint-inner">
+                                <div class="hint-face hint-front">
+                                    Usuario 
+                                </div>
+                                <div class="hint-face hint-back">
+                                   Un spiderman pixeliado
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Contraseña -->
+                        <div class="hint-card">
+                            <div class="hint-inner">
+                                <div class="hint-face hint-front">
+                                    Contraseña 
+                                </div>
+                                <div class="hint-face hint-back">
+                                   Primer apodo que te puse
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- .hints-grid -->
+        </div> <!-- .hints-panel -->
+    </section>
+
+    <!-- FOTOS CAYENDO -->
+    <div id="falling-photos"></div>
+
+    <!-- ================= CONFETI ================= -->
+    <script>
+    const confettiWrapper = document.getElementById("confetti-wrapper");
+
+    for (let i = 0; i < 90; i++) {
+        const piece = document.createElement("div");
+        piece.classList.add("confetti-piece");
+
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.animationDelay = Math.random() * 2 + "s";
+        piece.style.background = ["#ff6ec7", "#a07bff", "#9dd6ff", "#ffb3fd"][Math.floor(Math.random()*4)];
+
+        confettiWrapper.appendChild(piece);
+    }
+    </script>
+
+    <!-- ============== FOTOS CAYENDO ============== -->
+    <script>
+    const photoContainer = document.getElementById("falling-photos");
+
+    const photos = [
+        "foto1.jpg",
+        "foto2.jpg",
+        "foto3.jpg",
+        "foto4.jpg",
+        "foto5.jpg",
+        "foto6.jpg",
+        "foto7.jpg",
+    ];
+
+    photos.forEach(src => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.classList.add("fall-photo");
+        img.style.left = Math.random() * 90 + "vw";
+        img.style.animationDelay = Math.random() * 6 + "s";
+        photoContainer.appendChild(img);
+    });
+    </script>
+
+    <!-- ============== GLOBOS AUTOMÁTICOS ========= -->
+    <script>
+    const balloonImages = [
+        "balloon.png",
+        "cake.png",
+        "birthday.png",
+        "birthday-card.png",
+        "party-hat.png"
+    ];
+
+    function spawnBalloon() {
+        const zone = document.querySelector(".balloon-zone");
+        if (!zone || balloonImages.length === 0) return;
+
+        const img = document.createElement("img");
+        img.src = balloonImages[Math.floor(Math.random() * balloonImages.length)];
+        img.classList.add("balloon");
+
+        img.style.left = Math.random() * 90 + "vw";
+        img.style.animationDuration = 6 + Math.random() * 3 + "s";
+
+        zone.appendChild(img);
+        setTimeout(() => img.remove(), 9000);
+    }
+
+    setInterval(spawnBalloon, 1600);
+    </script>
+
+    <!-- ============ PISTAS: TOGGLE + FLIP ======== -->
+    <script>
+    const hintsToggle = document.querySelector(".hints-toggle");
+    const hintsPanel  = document.querySelector(".hints-panel");
+    const hintCards   = document.querySelectorAll(".hint-card .hint-inner");
+
+    if (hintsToggle && hintsPanel) {
+        hintsToggle.addEventListener("click", () => {
+            hintsPanel.classList.toggle("open");
+        });
+    }
+
+    hintCards.forEach(inner => {
+        inner.addEventListener("click", () => {
+            inner.classList.toggle("flipped");
+        });
+    });
+    </script>
+
+    <!-- ============ LOGIN SYSTEM ================= -->
+    <script>
+    const validAccounts = [
+        { user: "22/Septiembre/2025", pass: "7/Febrero/2028",      url: "regalo1.html" },
+        { user: "13/Marzo/2025",   pass: "23/Octubre/2024",   url: "regalo2.html" },
+        { user: "12/Mayo/2025",   pass: "Rulitos",   url: "regalo3.html" }
+    ];
+
+    const form          = document.getElementById("loginForm");
+    const usernameInput = document.getElementById("username");
+    const passwordInput = document.getElementById("password");
+    const errorText     = document.getElementById("loginError");
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const user = usernameInput.value.trim();
+        const pass = passwordInput.value.trim();
+
+        const account = validAccounts.find(
+            acc => acc.user === user && acc.pass === pass
+        );
+
+        if (account) {
+            window.location.href = account.url;
+        } else {
+            errorText.textContent = "Uyyyy Dylan, vas mal compañero";
+        }
+    });
+    </script>
+
+</body>
+</html>

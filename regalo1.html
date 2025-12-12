@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxia de Recuerdos</title>
+
+    <!-- Fondo, galaxia, etc. -->
+    <link rel="stylesheet" href="index.css">
+    <!-- Estilos específicos de esta página -->
+    <link rel="stylesheet" href="regalo1.css">
+</head>
+
+<body>
+
+    <div class="nebula"></div>
+    <div class="stars"></div>
+    <div class="planets"></div>
+
+    <!-- TEXTO FLOTANTE -->
+    <div class="floating-message">
+        Tus recuerdos giran alrededor de las personas que más te aman ✨
+    </div>
+
+    <div class="circle-gallery">
+
+        <!-- Video central (Valeria) -->
+        <div
+            class="center-video-container"
+            data-video="video4.mp4"
+            role="button"
+            tabindex="0"
+            aria-label="Video de Valeria"
+        >
+            <video
+                class="center-video"
+                src="video4.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+            ></video>
+            <p class="center-label">Valeriaa</p>
+        </div>
+
+        <!-- Órbita -->
+        <div class="orbit">
+
+            <button
+                class="orbit-item"
+                style="--angle: 0deg;"
+                data-video="video1.mp4"
+                type="button"
+                aria-label="Video de Papá"
+            >
+                <video
+                    class="orbit-video"
+                    src="video1.mp4"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                ></video>
+                <span>Papáa</span>
+            </button>
+
+            <button
+                class="orbit-item"
+                style="--angle: 120deg;"
+                data-video="video2.mp4"
+                type="button"
+                aria-label="Video de Mamá"
+            >
+                <video
+                    class="orbit-video"
+                    src="video2.mp4"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                ></video>
+                <span>Mamáa</span>
+            </button>
+
+            <button
+                class="orbit-item"
+                style="--angle: 240deg;"
+                data-video="video3.mp4"
+                type="button"
+                aria-label="Video de Hermanas"
+            >
+                <video
+                    class="orbit-video"
+                    src="video3.mp4"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                ></video>
+                <span>Hermanasaa</span>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- MODAL DE CINE -->
+    <div
+        class="cine-overlay"
+        id="cine"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Cine de recuerdos"
+    >
+        <div class="cine-inner">
+            <video id="cineVideo" controls playsinline></video>
+            <button class="close-cine" type="button">Cerrar ✖</button>
+        </div>
+    </div>
+
+    <!-- MÚSICA DE FONDO -->
+    <audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+
+    <a href="index.html" class="back-btn">⬅ Volver</a>
+
+    <script src="regalo1.js"></script>
+</body>
+</html>

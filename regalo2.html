@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atrapa los Corazones Cupi Dylan</title>
+
+    <!-- Fondo general galaxia -->
+    <link rel="stylesheet" href="index.css">
+    <!-- Estilos del juego -->
+    <link rel="stylesheet" href="regalo2.css">
+</head>
+
+<body>
+
+    <div class="nebula"></div>
+    <div class="stars"></div>
+    <div class="planets"></div>
+
+    <!-- TEXTO FLOTANTE INSTRUCCIONES -->
+    <div class="floating-message">
+        Mueve el regalo con las flechas parar atrapar corazones y esquivar bombas.
+    </div>
+
+    <!-- ───────────── UN SOLO JUEGO ───────────── -->
+    <div class="game-shell">
+        <h1 class="game-title">Atrapa los Corazones Cupi Dylan</h1>
+        <p class="game-subtitle">
+            Consigue los suficientes corazones para desbloquear algo xd 💌
+        </p>
+
+        <!-- HUD -->
+        <div class="game-hud">
+            <span class="hud-label">Progreso:</span>
+            <span id="progressText">0 / 15 | Vidas: 3</span>
+        </div>
+
+        <!-- ÁREA DEL JUEGO -->
+        <div class="game-area" id="gameArea">
+            <!-- Decoración cielo -->
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+
+            <!-- Suelo -->
+            <div class="ground"></div>
+
+            <!-- Jugador: cajita de regalo -->
+            <div class="player" id="player">
+                <div class="gift-body">
+                    <div class="gift-ribbon-vertical"></div>
+                    <div class="gift-ribbon-horizontal"></div>
+                </div>
+                <div class="gift-bow"></div>
+            </div>
+
+            <!-- Overlay (inicio, derrota, victoria) -->
+            <div class="game-overlay" id="overlay">
+                <div class="overlay-inner" id="overlayInner">
+                    <h2 id="overlayTitle">Toca para comenzar</h2>
+                    <p id="overlayText">
+                        Mueve el regalo con las flechas del teclado<br><br><br>
+                        Atrapa<strong>15 corazones</strong> y evita las bombas que te den duro
+                    </p>
+                    <button type="button" id="overlayButton" class="btn-primary">Empezar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PANEL ADIVINANZA (solo al ganar) -->
+        <div class="riddle-panel" id="riddlePanel">
+            <h2>Siempre hubo feeee</h2>
+            <p class="riddle-text">
+                Adivinanza (Reemplaza la a por la e):<br>
+                <strong>
+                    Sin hablar te digo todo, me guardas cerca del pecho, a veces frío, a veces rojo - soy testigo de tu derecho.
+                </strong>
+            </p>
+
+            <p class="riddle-attempts">
+                Intentos restantes: <span id="attemptsLeft">5</span> / 5
+            </p>
+
+            <label for="riddleInput" class="riddle-label">
+                Escribe tu respuesta:
+            </label>
+            <input
+                type="text"
+                id="riddleInput"
+                class="riddle-input"
+                placeholder="Tu respuesta aquí..."
+                autocomplete="off"
+            >
+            <button type="button" id="riddleButton" class="btn-primary">
+                Enviar respuesta
+            </button>
+
+            <p id="riddleFeedback" class="riddle-feedback"></p>
+        </div>
+
+        <!-- MENSAJE FINAL (al responder bien) -->
+        <div class="final-message" id="finalMessage">
+            <h2>Mensaje secreto </h2>
+            <p>
+                Valeria te tiene una sopresa en whatsapp, anda preguntale :D
+            </p>
+        </div>
+    </div>
+    <!-- ───────────── FIN UN SOLO JUEGO ───────────── -->
+
+    <!-- MÚSICA DE FONDO (opcional) -->
+    <audio id="bgMusic2" src="music2.mp3" loop preload="auto"></audio>
+
+    <a href="index.html" class="back-btn">⬅ Volver</a>
+
+    <script src="regalo2.js"></script>
+</body>
+</html>

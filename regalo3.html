@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fin</title>
+
+    <!-- Tu fondo galaxia general -->
+    <link rel="stylesheet" href="index.css">
+    <!-- Estilos de esta página -->
+    <link rel="stylesheet" href="regalo3.css">
+</head>
+<body>
+
+    <!-- Capas de fondo que ya usas -->
+    <div class="nebula"></div>
+    <div class="stars"></div>
+    <div class="planets"></div>
+
+    <div class="final-shell">
+        <h1 class="final-title">Y Para terminar :D</h1>
+        <p class="final-subtitle">
+            Unas palabras de  
+            <span class="final-highlight">Flores</span>
+        </p>
+
+        <!-- CARTA CON EFECTO DE MÁQUINA DE ESCRIBIR -->
+        <div class="final-card letter-card">
+            <div class="letter-header">
+                <span>Analiza :D</span>
+                <button id="playLetterBtn" class="btn-ghost">Reproducir carta</button>
+            </div>
+            <p id="letterText"
+               class="letter-text"
+               data-full-text="Qué tan fuerte es steve Minecraft? Aplicaremos matemáticas, pero para simplificarlo todo haremos comparaciones con superhéroes y objetos del mundo real. En Minecraft tienes 36 espacios para sostener objetos, y cada espacio te permite sostener un máximo de 64 diferentes tipos de objetos. El más pesado, basándonos en el mundo real, es un bloque de oro cuyas medidas son un metro cúbico. En la vida real, este pesaría 19,300 kilogramos. Cada espacio puede sostener 64 de estos cubos y como tienes 36 espacios en total, es 44,467,000 kilogramos en total.No termina aún, porque recuerda que al mismo tiempo puedes llevar armadura. 9 lingotes de oro hacen un bloque de oro, así que podemos asumir que un lingote pesa una novena porción de un bloque de oro, que serían unos 2,144 kilogramos. Un traje de armadura completo requiere 24 lingotes de oro para construirse, que en total es 51,466.67 kilogramos. El total es 44,519,000 kilogramos, que básicamente es lo que pesa la Torre Eiffel. Perdón, 6 Torres Eiffel en su bolsa, y eso que ni siquiera contamos el hecho de que steve puede saltar mientras sostiene todo esto, o el hecho de que la gravedad en Minecraft es tres veces más fuerte que la gravedad en la Tierra. Pero si agregamos estos factores, steve podría sostener 355.8 millones de kilogramos en su bolsillo, o mejor dicho, casi 49 Torres Eiffel. ¿Y quién chamucos es Superman? Ya que según esto, Steve es 3,559 veces más fuerte que Superman.">
+                <!-- se llenará con el efecto -->
+            </p>
+        </div>
+
+        <!-- BOTONES DE SECCIONES -->
+        <div class="final-card sections-card">
+            <div class="sections-tabs">
+                <button class="tab-btn active" data-panel="panel-love">Dylan</button>
+                <button class="tab-btn" data-panel="panel-moments">Dylanchon</button>
+                <button class="tab-btn" data-panel="panel-future">El jura que es base</button>
+            </div>
+
+            <div class="sections-panels">
+                <div id="panel-love" class="panel active">
+                    <ul class="heart-list">
+                        <li>Me</li>
+                        <li>están</li>
+                        <li>sacando</li>
+                        <li>el jugo :c</li>
+                    </ul>
+                </div>
+
+                <div id="panel-moments" class="panel">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <span class="dot"></span>
+                            <div class="timeline-content">
+                                <h3>2024</h3>
+                                <p>Dylan conoció a Valeria</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="dot"></span>
+                            <div class="timeline-content">
+                                <h3>2025</h3>
+                                <p>Pasaron cositas</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="dot"></span>
+                            <div class="timeline-content">
+                                <h3>7-Feb-2028</h3>
+                                <p>HACELOOOOOOOOO CUEVAS</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="panel-future" class="panel">
+                    <ul class="heart-list">
+                        <li>Esto</li>
+                        <li>sería</li>
+                        <li>todo</li>
+                        <li>Bruhhhh</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- CORAZÓN GIGANTE CON LLUVIA DE CORAZONES -->
+        <div class="final-card heart-card">
+            <p class="heart-text">
+                Toca el corazón xd
+            </p>
+            <button id="bigHeart" class="big-heart">❤</button>
+            <div id="heartContainer" class="heart-container"></div>
+        </div>
+
+        <!-- MENSAJE FINAL -->
+        <p class="final-bottom-text">
+            Bueno Dylan, esto es todo :D
+        </p>
+    </div>
+
+    <!-- Música opcional para esta página -->
+    <audio id="bgMusicFinal" src="music_final.mp3" loop preload="auto"></audio>
+
+    <a href="index.html" class="back-btn-final">⬅ Volver</a>
+
+    <script src="regalo3.js"></script>
+</body>
+</html>

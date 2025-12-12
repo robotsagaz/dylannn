@@ -1,0 +1,365 @@
+:root {
+    --final-max-width: 980px;
+}
+
+/* Reset pequeño */
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.final-shell {
+    position: relative;
+    width: 100%;
+    max-width: var(--final-max-width);
+    margin: 90px auto 120px auto;
+    padding: 18px 22px 32px 22px;
+    border-radius: 28px;
+    background: radial-gradient(circle at top, rgba(255, 255, 255, 0.16), transparent 65%);
+    backdrop-filter: blur(5px);
+    box-shadow:
+        0 0 20px rgba(0,0,0,0.6),
+        0 0 45px rgba(0,0,0,0.8);
+    color: #ffeefc;
+    text-align: center;
+    z-index: 40;
+}
+
+.final-title {
+    margin: 0 0 6px 0;
+    font-size: 30px;
+    text-shadow:
+        0 0 10px #ff7bd4,
+        0 0 20px #ff3fa0;
+}
+
+.final-subtitle {
+    margin: 0 0 20px 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #ffe0ff;
+}
+
+.final-highlight {
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* TARJETAS GENERALES */
+
+.final-card {
+    position: relative;
+    width: 100%;
+    max-width: 840px;
+    margin: 0 auto 18px auto;
+    padding: 16px 18px 18px 18px;
+    border-radius: 20px;
+    background: radial-gradient(circle at top, rgba(0,0,0,0.9), rgba(0,0,0,0.97));
+    box-shadow:
+        0 0 24px rgba(0,0,0,0.95),
+        0 0 40px rgba(0,0,0,0.95);
+    text-align: left;
+}
+
+/* CARTA */
+
+.letter-card {
+    padding-top: 12px;
+}
+
+.letter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #ffd6ff;
+}
+
+.btn-ghost {
+    border: 1px solid rgba(255, 182, 255, 0.7);
+    border-radius: 999px;
+    padding: 4px 12px;
+    background: transparent;
+    color: #ffdfff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn-ghost:hover {
+    background: rgba(255, 182, 255, 0.12);
+}
+
+.letter-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #ffeafd;
+    min-height: 72px;
+    white-space: pre-wrap;
+}
+
+/* SECCIONES CON TABS */
+
+.sections-card {
+    text-align: left;
+}
+
+.sections-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.tab-btn {
+    flex: 1 1 110px;
+    border: none;
+    border-radius: 999px;
+    padding: 7px 10px;
+    font-size: 13px;
+    cursor: pointer;
+    background: rgba(255, 182, 255, 0.12);
+    color: #ffdfff;
+    transition: 0.25s;
+}
+
+.tab-btn.active {
+    background: linear-gradient(90deg, #ffb6ff, #ff6fd8, #ffb6ff);
+    color: #2c0c23;
+    box-shadow:
+        0 0 14px #ff7bd4,
+        0 0 24px #ff3fa0;
+}
+
+.tab-btn:hover:not(.active) {
+    background: rgba(255,182,255,0.2);
+}
+
+.sections-panels {
+    margin-top: 6px;
+}
+
+.panel {
+    display: none;
+}
+
+.panel.active {
+    display: block;
+}
+
+/* LISTA CON CORAZONES */
+
+.heart-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 4px 0 0 0;
+    font-size: 14px;
+    color: #ffeafd;
+}
+
+.heart-list li {
+    margin-bottom: 6px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.heart-list li::before {
+    content: "❤";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 12px;
+    color: #ff7bd4;
+}
+
+/* TIMELINE */
+
+.timeline {
+    border-left: 2px solid rgba(255, 182, 255, 0.5);
+    margin: 4px 0 0 8px;
+    padding-left: 16px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 10px;
+}
+
+.timeline-item .dot {
+    position: absolute;
+    left: -19px;
+    top: 4px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffb6ff, #ff6fd8);
+    box-shadow:
+        0 0 8px #ff7bd4,
+        0 0 16px #ff3fa0;
+}
+
+.timeline-content h3 {
+    margin: 0 0 2px 0;
+    font-size: 14px;
+    color: #ffe8ff;
+}
+
+.timeline-content p {
+    margin: 0;
+    font-size: 13px;
+    color: #ffe0ff;
+}
+
+/* CORAZÓN GIGANTE */
+
+.heart-card {
+    text-align: center;
+}
+
+.heart-text {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+    color: #ffdfff;
+}
+
+.big-heart {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: none;
+    font-size: 52px;
+    cursor: pointer;
+    background: radial-gradient(circle at 30% 20%, #fffcff, #ff6fd8);
+    box-shadow:
+        0 0 20px #ff7bd4,
+        0 0 40px #ff3fa0;
+    color: #b3004a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.25s;
+}
+
+.big-heart:hover {
+    transform: scale(1.08);
+    box-shadow:
+        0 0 28px #ffd6ff,
+        0 0 60px #ff6fd8;
+}
+
+.heart-container {
+    position: relative;
+    margin-top: 10px;
+    width: 100%;
+    height: 120px;
+    overflow: hidden;
+}
+
+/* Corazones flotantes */
+
+.floating-heart {
+    position: absolute;
+    font-size: 16px;
+    animation: floatUp 2.2s ease-out forwards;
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120px) scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* TEXTO FINAL */
+
+.final-bottom-text {
+    margin: 12px auto 0 auto;
+    max-width: 760px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #ffeafd;
+    text-align: center;
+}
+
+/* BOTÓN VOLVER */
+
+.back-btn-final {
+    position: fixed;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 13px 32px;
+    border-radius: 45px;
+    background: linear-gradient(90deg, #ffb6ff, #ff6fd8, #ffb6ff);
+    background-size: 200%;
+    color: #2c0c23;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow:
+        0 0 25px #ff7bd4,
+        0 0 55px #ff3fa0;
+    transition: 0.3s ease;
+    z-index: 200;
+}
+
+.back-btn-final:hover {
+    transform: translateX(-50%) scale(1.08);
+    background-position: right;
+    box-shadow:
+        0 0 35px #ffd6ff,
+        0 0 85px #ff6fd8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .final-shell {
+        margin: 80px 14px 110px 14px;
+        padding: 14px 14px 26px 14px;
+    }
+
+    .final-title {
+        font-size: 26px;
+    }
+
+    .final-subtitle {
+        font-size: 13px;
+    }
+
+    .heart-container {
+        height: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .final-shell {
+        margin-top: 70px;
+    }
+
+    .back-btn-final {
+        font-size: 15px;
+        padding: 9px 22px;
+    }
+
+    .big-heart {
+        width: 90px;
+        height: 90px;
+        font-size: 42px;
+    }
+}

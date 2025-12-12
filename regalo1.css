@@ -1,0 +1,523 @@
+/* ======================================================= */
+/*                EFECTO GALAXIA PREMIUM                   */
+/* ======================================================= */
+
+.circle-gallery {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 30 !important;
+    animation: fadeIn 1.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* ======================================================= */
+/*               VIDEO CENTRAL CON AURA PRO                */
+/* ======================================================= */
+
+.center-video-container {
+    position: relative;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.center-video {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    object-fit: cover;
+    animation: pulseCenter 3s infinite ease-in-out;
+    position: relative;
+    z-index: 70;
+    box-shadow:
+        0 0 45px #ff89c5,
+        0 0 85px #ff5fa4,
+        inset 0 0 25px rgba(255, 200, 230, 0.25);
+}
+
+@keyframes pulseCenter {
+    0%,100% { transform: scale(1); }
+    50%     { transform: scale(1.08); }
+}
+
+/* Halo suave pulsante alrededor del centro */
+.center-video-container::before {
+    content: "";
+    position: absolute;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,120,180,0.6), transparent);
+    filter: blur(55px);
+    animation: haloPulse 4s infinite ease-in-out;
+    z-index: -1;
+}
+
+@keyframes haloPulse {
+    0%   { opacity: .6; transform: scale(0.95); }
+    50%  { opacity: .9; transform: scale(1.05); }
+    100% { opacity: .6; transform: scale(0.95); }
+}
+
+/* ======================================================= */
+/*        TÍTULO SUPER GALÁCTICO (VALERIAA)                */
+/* ======================================================= */
+
+.center-label {
+    font-size: 28px;
+    font-weight: 600;
+    color: #ffdfff;
+    text-shadow:
+        0 0 15px #ff91d8,
+        0 0 30px #ff5cba;
+    letter-spacing: 1.5px;
+    animation: labelGlow 3s ease-in-out infinite;
+}
+
+@keyframes labelGlow {
+    0%,100% { opacity: 1; }
+    50%     { opacity: .7; }
+}
+
+/* ======================================================= */
+/*                 ÓRBITA CON ESTELAS                      */
+/* ======================================================= */
+
+.orbit {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    margin-left: -350px;
+    margin-top: -350px;
+    animation: spin 22s linear infinite;
+    z-index: 40;
+    pointer-events: none;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+/* Borde luminoso cambiando de color */
+.orbit::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px dashed rgba(255,150,200,0.4);
+    animation: orbitGlow 9s linear infinite;
+}
+
+@keyframes orbitGlow {
+    0% {
+        transform: rotate(0deg);
+        opacity: .9;
+        border-color: rgba(255,150,200,0.7);
+    }
+    50% {
+        transform: rotate(180deg);
+        opacity: .5;
+        border-color: rgba(180,140,255,0.7);
+    }
+    100% {
+        transform: rotate(360deg);
+        opacity: .9;
+        border-color: rgba(255,180,230,0.7);
+    }
+}
+
+/* ======================================================= */
+/*        ITEMS ORBITANTES — ALINEADOS A LA ÓRBITA         */
+/* ======================================================= */
+
+.orbit-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* IMPORTANTE: centramos el elemento y luego lo mandamos al borde */
+    transform:
+        translate(-50%, -50%)
+        rotate(var(--angle))
+        translate(0, -350px)
+        rotate(calc(var(--angle) * -1));
+    text-align: center;
+    cursor: pointer;
+    z-index: 60;
+    animation: floatItem 3s ease-in-out infinite alternate;
+    background: transparent;
+    border: none;
+    padding: 0;
+    pointer-events: auto;
+}
+
+.orbit-item:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 6px;
+}
+
+/* flotación suave sin romper la posición */
+@keyframes floatItem {
+    0%   { filter: brightness(1); }
+    100% { filter: brightness(1.25); }
+}
+
+/* ======================================================= */
+/*           VIDEOS ORBITANTES                             */
+/* ======================================================= */
+
+.orbit-video {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: 0.35s ease;
+    pointer-events: none;
+    box-shadow:
+        0 0 20px #ff95cb,
+        0 0 30px #ff6fb2;
+}
+
+.orbit-item:hover .orbit-video {
+    transform: scale(1.15);
+    box-shadow:
+        0 0 35px #ffb6e6,
+        0 0 65px #ff7fcf;
+}
+
+/* AURA GALÁCTICA BAJO CADA VIDEO */
+.orbit-item::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 170px;
+    height: 170px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,120,180,0.45), transparent);
+    filter: blur(22px);
+    z-index: -2;
+}
+
+/* ESTELA TIPO COMETA DETRÁS DEL VIDEO */
+.orbit-item::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150px;
+    height: 10px;
+    transform: translate(-150px, -50%);
+    background: linear-gradient(
+        to right,
+        rgba(255,255,255,0),
+        rgba(255,190,240,0.9)
+    );
+    filter: blur(10px);
+    opacity: 0.9;
+    z-index: -3;
+}
+
+/* ======================================================= */
+/*            TEXTOS DE LOS VIDEOS ORBITANTES              */
+/* ======================================================= */
+
+.orbit-item span {
+    margin-top: 20px;
+    display: block;
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffe7f7;
+    text-shadow: 0 0 12px #ff8bd8;
+    pointer-events: none;
+}
+
+/* ======================================================= */
+/*            BOTÓN DE VOLVER GALÁCTICO                    */
+/* ======================================================= */
+
+.back-btn {
+    position: fixed;
+    bottom: 45px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 16px 40px;
+    border-radius: 45px;
+    background: linear-gradient(90deg, #ff4f9a, #ff7ac4, #ff4f9a);
+    background-size: 200%;
+    color: #fff;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow:
+        0 0 25px #ff78c8,
+        0 0 55px #ff2b8b;
+    transition: 0.35s ease;
+    z-index: 200;
+}
+
+.back-btn:hover {
+    transform: translateX(-50%) scale(1.15);
+    background-position: right;
+    box-shadow:
+        0 0 35px #ff9ade,
+        0 0 85px #ff62b8;
+}
+
+/* ======================================================= */
+/*      PARTÍCULAS GALÁCTICAS SUAVES ENTRE VIDEOS         */
+/* ======================================================= */
+
+.circle-gallery::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle, rgba(255,200,240,0.25), transparent 60%),
+        radial-gradient(circle, rgba(255,140,200,0.15), transparent 70%);
+    background-size: 350px 350px, 500px 500px;
+    animation: particlesMove 18s infinite linear alternate;
+    z-index: 5;
+    pointer-events: none;
+}
+
+@keyframes particlesMove {
+    0%   { transform: translate(0,0) scale(1); opacity: .55; }
+    100% { transform: translate(60px,-40px) scale(1.15); opacity: .9; }
+}
+
+/* ======================================================= */
+/*    TÍTULO FLOTANTE SUPER GALÁCTICO                     */
+/* ======================================================= */
+
+.floating-message {
+    position: fixed;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    color: #ffe9ff;
+    text-shadow:
+        0 0 12px #ff78c8,
+        0 0 28px #ff58ad,
+        0 0 45px #ff2f98;
+    animation: floatTitle 6s ease-in-out infinite;
+    z-index: 200;
+    pointer-events: none;
+    text-align: center;
+    padding: 0 16px;
+}
+
+@keyframes floatTitle {
+    0%   { transform: translateX(-50%) translateY(0); opacity: .95; }
+    50%  { transform: translateX(-50%) translateY(-8px); opacity: 1; }
+    100% { transform: translateX(-50%) translateY(0); opacity: .95; }
+}
+
+/* ============================================ */
+/*           MODAL DE CINE MULTIVERSO           */
+/* ============================================ */
+
+.cine-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.82);
+    backdrop-filter: blur(8px);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 16px;
+}
+
+.cine-inner {
+    position: relative;
+    width: 90%;
+    max-width: 800px;
+    animation: cinePop 0.35s ease-out;
+}
+
+@keyframes cinePop {
+    0%   { transform: scale(0.8); opacity: 0; }
+    100% { transform: scale(1);   opacity: 1; }
+}
+
+#cineVideo {
+    width: 100%;
+    max-height: 80vh;
+    border-radius: 20px;
+    box-shadow:
+        0 0 25px #ff78c8,
+        0 0 45px #ff2f98;
+    background: #000;
+}
+
+.close-cine {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    padding: 12px 20px;
+    font-size: 20px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #ff4f9a, #ff7ac4);
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 18px #ff58ad;
+}
+
+/* ============================================ */
+/*                RESPONSIVE                    */
+/* ============================================ */
+
+@media (max-width: 1024px) {
+    .orbit {
+        width: 520px;
+        height: 520px;
+        margin-left: -260px;
+        margin-top: -260px;
+    }
+
+    .orbit-item {
+        transform:
+            translate(-50%, -50%)
+            rotate(var(--angle))
+            translate(0, -260px)
+            rotate(calc(var(--angle) * -1));
+    }
+
+    .center-video {
+        width: 300px;
+        height: 300px;
+    }
+
+    .center-video-container::before {
+        width: 380px;
+        height: 380px;
+    }
+}
+
+@media (max-width: 768px) {
+    .circle-gallery {
+        height: 100vh;
+        padding: 0 8px;
+    }
+
+    .orbit {
+        width: 360px;
+        height: 360px;
+        margin-left: -180px;
+        margin-top: -180px;
+    }
+
+    .orbit-item {
+        transform:
+            translate(-50%, -50%)
+            rotate(var(--angle))
+            translate(0, -180px)
+            rotate(calc(var(--angle) * -1));
+    }
+
+    .orbit-video,
+    .orbit-item::before {
+        width: 120px;
+        height: 120px;
+    }
+
+    .orbit-item::after {
+        width: 120px;
+        transform: translate(-120px, -50%);
+    }
+
+    .center-video {
+        width: 260px;
+        height: 260px;
+    }
+
+    .center-video-container::before {
+        width: 320px;
+        height: 320px;
+    }
+
+    .center-label {
+        font-size: 22px;
+    }
+
+    .floating-message {
+        font-size: 20px;
+        top: 18px;
+    }
+
+    .close-cine {
+        top: 8px;
+        right: 8px;
+    }
+
+    .back-btn {
+        font-size: 18px;
+        padding: 12px 28px;
+        bottom: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .orbit {
+        width: 300px;
+        height: 300px;
+        margin-left: -150px;
+        margin-top: -150px;
+    }
+
+    .orbit-item {
+        transform:
+            translate(-50%, -50%)
+            rotate(var(--angle))
+            translate(0, -150px)
+            rotate(calc(var(--angle) * -1));
+    }
+
+    .orbit-video,
+    .orbit-item::before {
+        width: 100px;
+        height: 100px;
+    }
+
+    .orbit-item::after {
+        width: 100px;
+        transform: translate(-100px, -50%);
+    }
+
+    .orbit-item span {
+        font-size: 16px;
+        margin-top: 14px;
+    }
+
+    .center-video {
+        width: 220px;
+        height: 220px;
+    }
+
+    .center-video-container::before {
+        width: 280px;
+        height: 280px;
+    }
+}

@@ -1,0 +1,560 @@
+/* ::::::::::::::::::::::::::::::::: */
+/* ::: FONDO GALAXIA NEBULA DREAMY ::: */
+/* ::::::::::::::::::::::::::::::::: */
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #0d0014;
+    color: #fdf7ff;
+    overflow-x: hidden;
+}
+
+/* Neblina suave */
+.nebula {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 30%, rgba(129, 8, 20, 0.25), transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(189, 7, 19, 0.35), transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(170, 36, 70, 0.25), transparent 50%);
+    z-index: -3;
+    filter: blur(70px);
+    animation: nebulaFlow 12s infinite alternate ease-in-out;
+}
+
+@keyframes nebulaFlow {
+    0% { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(1.15); opacity: 1; }
+}
+
+/* Estrellas */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 0, 200, 0.15), transparent 60%), #0a0010;
+    background-size: cover;
+    opacity: 0.45;
+    z-index: -2;
+    animation: starDrift 35s infinite linear;
+}
+
+@keyframes starDrift {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-600px); }
+}
+
+/* Planetas suaves */
+.planets {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.planets::before {
+    content: "";
+    position: absolute;
+    top: 35%;
+    left: 15%;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, #751717, #a81f36);
+    border-radius: 50%;
+    filter: blur(8px);
+    animation: planetFloat 12s infinite ease-in-out;
+}
+
+.planets::after {
+    content: "";
+    position: absolute;
+    top: 65%;
+    left: 70%;
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle, #451313, #7c1e1e);
+    border-radius: 50%;
+    filter: blur(5px);
+    animation: planetFloat 10s infinite ease-in-out reverse;
+}
+
+@keyframes planetFloat {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-25px); }
+    100% { transform: translateY(0); }
+}
+
+/* ::::::::::::::::::::::::::::::::: */
+/* ::: LAYOUT ::: */
+/* ::::::::::::::::::::::::::::::::: */
+
+.layout {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 48px;
+    align-items: center;
+    padding: 60px clamp(20px, 5vw, 60px);
+    box-sizing: border-box;
+}
+
+/* ::::::::::::::::::::::::::::::::: */
+/* ::: PASTEL ::: */
+/* ::::::::::::::::::::::::::::::::: */
+
+.cake-container {
+    width: 100%;
+    text-align: center;
+    position: relative;
+}
+
+.cake-img {
+    width: 160px;
+    animation: floatCake 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(188, 62, 62, 0.75));
+}
+
+@keyframes floatCake {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+/* HUMO */
+.cake-smoke {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    width: 22px;
+    height: 65px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(255,255,255,0.75), transparent);
+    animation: smokeRise 4s infinite ease-out;
+    opacity: 0.7;
+    filter: blur(10px);
+}
+
+@keyframes smokeRise {
+    0% { transform: translate(-50%, 0) scale(1); opacity: .9; }
+    100% { transform: translate(-50%, -65px) scale(1.6); opacity: 0; }
+}
+
+/* ::::::::::::::::::::::::::::::::: */
+/* ::: TEXTOS ::: */
+/* ::::::::::::::::::::::::::::::::: */
+
+.birthday-title {
+    font-size: 60px;
+    font-weight: 700;
+    text-align: center;
+    color: #e5bfff;
+    margin-top: 20px;
+    text-shadow: 0 0 25px #831313, 0 0 50px #f30000;
+    animation: titleGlow 3.5s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%,100% { text-shadow: 0 0 20px #cb5a5a, 0 0 40px #580808; }
+    50%      { text-shadow: 0 0 35px #ffe3ff, 0 0 70px #753636; }
+}
+
+.birthday-text {
+    width: 85%;
+    max-width: 720px;
+    font-size: 22px;
+    line-height: 1.6;
+    color: #f7eaff;
+    margin: 25px auto 0;
+}
+
+/* ::::::::::::::::::::::::::::::::: */
+/* ::: LOGIN ::: */
+/* ::::::::::::::::::::::::::::::::: */
+
+.login-box {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(25px);
+    padding: 34px 30px 36px;
+    border-radius: 25px;
+    box-shadow: 0 0 50px rgba(109, 5, 5, 0.45);
+    animation: fadeInUp 1.1s ease-out;
+    color: #ffeaff;
+}
+
+@keyframes fadeInUp {
+    0%   { opacity: 0; transform: translateY(25px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.right-title {
+    font-size: 34px;
+    font-weight: 700;
+    color: #c99b9b;
+    text-shadow: 0 0 20px #6b1010;
+    margin: 0 0 25px;
+}
+
+/* INPUTS */
+.user-box {
+    margin-bottom: 22px;
+    text-align: left;
+}
+
+.user-box label {
+    font-size: 18px;
+    color: #ffeaea;
+}
+
+.user-box input {
+    width: 100%;
+    padding: 14px 15px;
+    margin-top: 6px;
+    border-radius: 15px;
+    border: 2px solid #ff8d91;
+    font-size: 17px;
+    background: rgba(255,255,255,0.12);
+    color: white;
+    outline: none;
+    transition: 0.25s;
+}
+
+.user-box input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+.user-box input:focus {
+    border-color: #ff9999;
+    box-shadow: 0 0 18px #bb1212;
+}
+
+/* BOTÓN */
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    margin-top: 8px;
+    background: linear-gradient(90deg, #cf1b1b, #be5d5d);
+    border: none;
+    color: white;
+    font-size: 20px;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff4d4d;
+    transition: 0.25s;
+}
+
+.submit-btn:hover {
+    box-shadow: 0 0 40px #c64848;
+    transform: translateY(-1px) scale(1.02);
+}
+
+/* ::::::::::::::::::::::::::::::::: */
+/* ::: FOTOS CAYENDO ::: */
+/* ::::::::::::::::::::::::::::::::: */
+
+#falling-photos {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    top: 0;
+    left: 0;
+    z-index: 4;
+}
+
+.fall-photo {
+    position: absolute;
+    top: -200px;
+    width: 170px;
+    opacity: 0.9;
+    border-radius: 20px;
+    animation: fallimg 12s linear infinite;
+    box-shadow:
+        0 0 20px rgba(221, 82, 82, 0.7),
+        0 0 40px rgba(239, 18, 73, 0.5);
+}
+
+@keyframes fallimg {
+    0%   { transform: translateY(-200px) rotate(0deg); }
+    100% { transform: translateY(130vh) rotate(25deg); }
+}
+
+/* ::::::::::::::::::::::::::::::::: */
+/* ::: CONFETI ::: */
+/* ::::::::::::::::::::::::::::::::: */
+
+#confetti-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    animation: confettiFall 4s linear infinite;
+}
+
+@keyframes confettiFall {
+    0%   { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* ::::::::::::::::::::::::::::::::: */
+/* ::: GLOBOS ::: */
+/* ::::::::::::::::::::::::::::::::: */
+
+.balloon-zone {
+    position: fixed;
+    bottom: -200px;
+    left: 0;
+    width: 100%;
+    height: 200px;
+    pointer-events: none;
+    z-index: 7;
+}
+
+.balloon {
+    position: absolute;
+    width: 130px;
+    animation: balloonUp 7s ease-in infinite;
+    opacity: 0.9;
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.6));
+}
+
+@keyframes balloonUp {
+    0%   { transform: translateY(0) scale(1);   opacity: 1; }
+    100% { transform: translateY(-130vh) scale(1.1); opacity: 0; }
+}
+
+/* ::::::::::::::::::::::::::::::::: */
+/* ::: RESPONSIVE ::: */
+/* ::::::::::::::::::::::::::::::::: */
+
+@media (max-width: 1000px) {
+    .layout {
+        grid-template-columns: 1fr;
+        padding: 40px 20px 60px;
+        text-align: center;
+    }
+
+    .birthday-text {
+        width: 100%;
+    }
+
+    .login-box {
+        margin: 24px auto 0;
+        max-width: 420px;
+    }
+
+    .right-title {
+        text-align: center;
+    }
+}
+
+/* ::::::::::::::::::::::::::::::::: */
+/* ::: ERROR LOGIN ::: */
+/* ::::::::::::::::::::::::::::::::: */
+
+.login-error {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #ff9a9a;
+    min-height: 18px;
+}
+
+/* ::::::::::::::::::::::::::::::::: */
+/* ::: PISTAS (HINTS) ::: */
+/* ::::::::::::::::::::::::::::::::: */
+
+.hints-section {
+    position: fixed;
+    bottom: 35px;              /* un poco más arriba */
+    left: 50%;                  /* centrado */
+    transform: translateX(-50%);
+    z-index: 400;
+    text-align: center;
+}
+
+/* BOTÓN */
+.hints-toggle {
+    padding: 12px 26px;
+    font-size: 16px;
+    border-radius: 999px;
+    border: 2px solid #ffb3b3;
+    background: rgba(150, 20, 20, 0.85);
+    color: #ffeaea;
+    cursor: pointer;
+    text-shadow: 0 0 8px #ffb3b3;
+    box-shadow: 0 0 18px rgba(255, 80, 80, 0.7);
+    transition: 0.3s;
+}
+
+.hints-toggle:hover {
+    transform: translateY(-1px) scale(1.03);
+    box-shadow: 0 0 30px rgba(255, 80, 80, 0.9);
+}
+
+/* PANEL flotante centrado encima del botón */
+.hints-panel {
+    position: fixed;
+    bottom: 200px;             /* justo encima del botón */
+    left: 50%;
+    transform: translateX(-50%) translateY(18px) scale(0.98);
+    max-width: 420px;
+    width: 90vw;
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 22px 20px 26px;
+    border-radius: 22px;
+    background: rgba(40, 0, 0, 0.93);
+    box-shadow: 0 0 40px rgba(180, 0, 0, 0.7);
+    border: 1px solid rgba(255,255,255,0.08);
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.35s ease;
+    z-index: 410;
+}
+
+.hints-panel.open {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+/* TÍTULOS */
+.hints-title {
+    margin: 0;
+    font-size: 22px;
+    color: #ffe5e5;
+    text-shadow: 0 0 15px #ff7d7d;
+}
+
+.hints-subtitle {
+    margin: 8px 0 14px;
+    font-size: 14px;
+    color: #f1c7c7;
+}
+
+/* GRID DE CUENTAS */
+.hints-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.hint-column h3 {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+/* Colores por cuenta */
+.account-1 h3 { color: #ffb3b3; }
+.account-2 h3 { color: #ffd88a; }
+.account-3 h3 { color: #ffb0e3; }
+
+.hint-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* CARD FLIP */
+.hint-card {
+    perspective: 900px;
+    cursor: pointer;
+}
+
+.hint-inner {
+    position: relative;
+    width: 100%;
+    min-height: 90px;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+    
+}
+
+.hint-inner.flipped {
+    transform: rotateY(180deg);
+}
+
+.hint-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    padding: 12px 12px 14px;
+    box-sizing: border-box;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 12px;
+}
+
+/* Frente por cuenta */
+.account-1 .hint-front {
+    background: linear-gradient(135deg, #ff6b6b, #ffb3b3);
+    color: #3a0000;
+}
+
+.account-2 .hint-front {
+    background: linear-gradient(135deg, #ffd875, #ffb347);
+    color: #3a1f00;
+}
+
+.account-3 .hint-front {
+    background: linear-gradient(135deg, #ff8bdc, #ffb0e3);
+    color: #3a0026;
+}
+
+/* Dorso */
+.hint-back {
+    background: rgba(50, 0, 0, 0.97);
+    color: #ffecec;
+    border: 1px solid rgba(255,255,255,0.2);
+    transform: rotateY(180deg);
+    box-shadow: 0 0 18px rgba(255, 80, 80, 0.5);
+}
+
+/* Responsive hints */
+@media (max-width: 900px) {
+    .hints-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hints-panel {
+        bottom: 170px;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: none;
+        width: auto;
+        max-height: 55vh;
+    }
+
+    .hints-section {
+        bottom: 90px;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
